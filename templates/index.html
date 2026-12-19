@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Is your water safe to drink?</h1>
+  <p>This app uses an Artificial Neural Network trained on the Kaggle
+     <em>Water Quality (Potability)</em> dataset. Enter nine water-quality
+     measurements and the model predicts whether the water is potable.</p>
+  <a class="btn" href="{{ url_for('predict') }}">Start Prediction</a>
+  <p class="note">This is a student project for learning purposes and must not be used
+     for real drinking-water safety decisions.</p>
+</section>
+{% endblock %}

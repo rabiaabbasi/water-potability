@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Enter Water Measurements</h1>
+  {% if errors %}
+  <div class="error">
+    <strong>Please fix the following:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <form method="POST" action="{{ url_for('predict') }}" novalidate>
+    <div class="grid">
+      {% for f in features %}
+      <label>{{ f.label }}
+        <input type="text" inputmode="decimal" name="{{ f.name }}"
+               placeholder="{{ f.hint }}" value="{{ form.get(f.name, '') }}">
+      </label>
+      {% endfor %}
+    </div>
+    <button class="btn" type="submit">Predict</button>
+  </form>
+</section>
+{% endblock %}

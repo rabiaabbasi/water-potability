@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Prediction Result</h1>
+  <div class="result {{ 'good' if potable else 'bad' }}">
+    <h2>{{ label }}</h2>
+    <p>Probability of being potable: <strong>{{ prob }}%</strong></p>
+    <p>Model confidence: <strong>{{ confidence }}%</strong></p>
+  </div>
+  <h3>Submitted values</h3>
+  <table>
+    {% for name, val in inputs %}<tr><td>{{ name }}</td><td>{{ val }}</td></tr>{% endfor %}
+  </table>
+  <a class="btn" href="{{ url_for('predict') }}">Try Another Sample</a>
+</section>
+{% endblock %}
