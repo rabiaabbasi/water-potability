@@ -53,4 +53,4 @@ class (≥ 0.5 = potable) → shown on the result page.
 Educational project only. Not for real drinking-water safety decisions.
 
 ## Author
-<YOUR NAME> – <REG NO>
+<Rabia Abbasi> – <24108269>
